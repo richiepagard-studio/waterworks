@@ -36,8 +36,22 @@
 						</div>
 
 						<div class="meta-item">
-							<span class="meta-value role-badge">مدیر سیستم</span>
-						</div>
+                            <span class="meta-value role-badge-fa">
+                                {% if user.role == "Admin" %}
+                                    مدیر سیستم
+                                {% elif user.role == "Vendor" %}
+                                    فروشنده
+                                {% elif user.role == "Technician" %}
+                                    تکنسین
+                                {% elif user.role == "Customer" %}
+                                    مشتری
+                                {% elif user.role == "Explorer" %}
+                                    کاوشگر
+                                {% else %}
+                                    {{ user.role }}
+                                {% endif %}
+                            </span>
+                        </div>
 					</div>
 				</div>
 
